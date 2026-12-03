@@ -1,6 +1,6 @@
 # Humanizer
 
-A portable agent skill that removes signs of AI-generated writing from text, making it sound more natural and human. It is plain Markdown, so it can run in any harness that supports skill-style instructions.
+A portable Markdown skill for editing and drafting natural prose in the author's voice. It focuses on writing quality, reader context, and factual fidelity rather than trying to prove authorship or beat AI detectors.
 
 ## Installation
 
@@ -9,7 +9,7 @@ A portable agent skill that removes signs of AI-generated writing from text, mak
 Install with the cross-agent skills CLI:
 
 ```bash
-npx skills add blader/humanizer
+npx skills add adamontherun/humanizer
 ```
 
 Update an existing install:
@@ -21,13 +21,13 @@ npx skills update humanizer
 To install into every supported agent harness:
 
 ```bash
-npx skills add blader/humanizer --agent '*'
+npx skills add adamontherun/humanizer --agent '*'
 ```
 
 To target one configured harness, pass its agent name:
 
 ```bash
-npx skills add blader/humanizer --agent <agent-name>
+npx skills add adamontherun/humanizer --agent <agent-name>
 ```
 
 ### Claude Code plugin
@@ -35,7 +35,7 @@ npx skills add blader/humanizer --agent <agent-name>
 Claude Code users can also install Humanizer as a plugin:
 
 ```
-/plugin marketplace add blader/humanizer
+/plugin marketplace add adamontherun/humanizer
 /plugin install humanizer@humanizer
 ```
 
@@ -48,7 +48,7 @@ Any agent harness can use the skill directly because the runtime artifact is `SK
 For example:
 
 ```bash
-git clone https://github.com/blader/humanizer.git /path/to/your/skills/humanizer
+git clone https://github.com/adamontherun/humanizer.git /path/to/your/skills/humanizer
 ```
 
 Or, if you already have this repo cloned:
@@ -88,110 +88,67 @@ Now humanize this text:
 
 The skill will analyze your sentence rhythm, word choices, and quirks, then apply them to the rewrite instead of producing generic "clean" output.
 
-## Overview
+## 29 patterns detected
 
-Based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide, maintained by WikiProject AI Cleanup. This comprehensive guide comes from observations of thousands of instances of AI-generated text.
+Version 4.1.0 incorporates the November 2026 upstream 4.0.0 skill and retains this fork's custom technical vocabulary and additional patterns. Structural editing comes first; vocabulary and punctuation are weaker signals and depend on the writer and medium.
 
-The skill also includes a final "obviously AI generated" audit pass and a second rewrite, to catch lingering AI-isms in the first draft.
+| # | Pattern |
+|---|---|
+| 1 | Not X but Y |
+| 2 | One-line closers and dramatic fragments |
+| 3 | Sayings that sound deep |
+| 4 | Staged run-up before the point |
+| 5 | Arguing with no one |
+| 6 | Forced triads |
+| 7 | Repeated sentence openings |
+| 8 | Dashes as the universal connector |
+| 9 | Stacked qualifiers |
+| 10 | Hyphenated pairs everywhere |
+| 11 | Passive voice and missing subjects |
+| 12 | Overused AI words |
+| 13 | Inflated significance |
+| 14 | Vague connection or association |
+| 15 | Shallow -ing phrases |
+| 16 | Sales language |
+| 17 | Borrowed authority |
+| 18 | Avoiding is, are, and has |
+| 19 | Bold as decoration |
+| 20 | Decorative headings |
+| 21 | Curly quotation marks |
+| 22 | Chatbot residue |
+| 23 | Knowledge-limit disclaimers and guesses |
+| 24 | A heading repeated in the first sentence |
+| 25 | Writing about the document instead of its subject |
+| 26 | Re-explaining what the reader knows |
+| 27 | Synonym cycling |
+| 28 | False ranges |
+| 29 | Filler phrases |
 
-### Key Insight from Wikipedia
+See [SKILL.md](SKILL.md) for examples, priorities, and the workflow.
 
-> "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
+## Example
 
-## 33 Patterns Detected (with Before/After Examples)
+**Before:**
+> It's not just about improving performance; it's about delivering a smoother experience. Caching reduced median response time from 8 seconds to 2 seconds. That's the real win.
 
-### Content Patterns
+**After:**
+> Caching reduced median response time from 8 seconds to 2 seconds, making the app more responsive.
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 1 | **Significance inflation** | "marking a pivotal moment in the evolution of..." | "was established in 1989 to collect regional statistics" |
-| 2 | **Notability name-dropping** | "cited in NYT, BBC, FT, and The Hindu" | "In a 2024 NYT interview, she argued..." |
-| 3 | **Superficial -ing analyses** | "symbolizing... reflecting... showcasing..." | Remove or expand with actual sources |
-| 4 | **Promotional language** | "nestled within the breathtaking region" | "is a town in the Gonder region" |
-| 5 | **Vague attributions** | "Experts believe it plays a crucial role" | "according to a 2019 survey by..." |
-| 6 | **Formulaic challenges** | "Despite challenges... continues to thrive" | Specific facts about actual challenges |
+The rewrite retains the metric without inventing a cause beyond the one given, a customer reaction, or a new measurement.
 
-### Language Patterns
+## Evaluation
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 7 | **AI vocabulary** | "delve... testament... landscape"; "load-bearing seam... scaffolding" | Plain words; name the concrete dependency |
-| 8 | **Copula avoidance** | "serves as... features... boasts" | "is... has" |
-| 9 | **Negative parallelisms / tailing negations** | "It's not just X, it's Y", "..., no guessing" | State the point directly |
-| 10 | **Rule of three** | "innovation, inspiration, and insights" | Use natural number of items |
-| 11 | **Synonym cycling** | "protagonist... main character... central figure... hero" | "protagonist" (repeat when clearest) |
-| 12 | **False ranges** | "from the Big Bang to dark matter" | List topics directly |
-| 13 | **Passive voice / subjectless fragments** | "No configuration file needed" | Name the actor when it helps clarity |
-
-### Style Patterns
-
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 14 | **Em/en dashes** | "institutions—not the people—yet this continues—" | Cut them: periods, commas, colons, or parentheses |
-| 15 | **Boldface overuse** | "**OKRs**, **KPIs**, **BMC**" | "OKRs, KPIs, BMC" |
-| 16 | **Inline-header lists** | "**Performance:** Performance improved" | Convert to prose |
-| 17 | **Title Case Headings** | "Strategic Negotiations And Partnerships" | "Strategic negotiations and partnerships" |
-| 18 | **Emojis** | "🚀 Launch Phase: 💡 Key Insight:" | Remove emojis |
-| 19 | **Curly quotes** | `said “the project”` | `said “the project”` |
-| 26 | **Hyphenated word pairs** | “cross-functional, data-driven, client-facing” | Drop hyphens on common word pairs |
-| 27 | **Persuasive authority tropes** | "At its core, what matters is..." | State the point directly |
-| 28 | **Signposting announcements** | "Let's dive in", "Here's what you need to know" | Start with the content |
-| 29 | **Fragmented headers** | "## Performance" + "Speed matters." | Let the heading do the work |
-| 30 | **Diff-anchored writing** | "This function was added to replace..." | Describe what it does, not what changed |
-| 31 | **Manufactured punchlines / staccato drama** | "It had no preference. No prior. No nostalgia." | Use varied sentence lengths and concrete claims |
-| 32 | **Aphorism formulas** | "Symmetry is the language of trust" | Replace the formula with the actual claim |
-| 33 | **Conversational rhetorical openers** | "Honestly? It depends..." | Remove the fake-candid setup |
-
-### Communication Patterns
-
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 20 | **Chatbot artifacts** | "I hope this helps! Let me know if..." | Remove entirely |
-| 21 | **Cutoff disclaimers** | "While details are limited in available sources..." | Find sources or remove |
-| 22 | **Sycophantic tone** | "Great question! You're absolutely right!" | Respond directly |
-
-### Filler and Hedging
-
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 23 | **Filler phrases** | "In order to", "Due to the fact that" | "To", "Because" |
-| 24 | **Excessive hedging** | "could potentially possibly" | "may" |
-| 25 | **Generic conclusions** | "The future looks bright" | Specific plans or facts |
-
-## Full Example
-
-**Before (AI-sounding):**
-> I recently spent five unforgettable days in Lisbon, and let me tell you — this city completely stole my heart. From the moment I arrived, I knew I was somewhere truly special.
->
-> Nestled along the banks of the Tagus River, Lisbon stands as a vibrant testament to Portugal's enduring spirit, where rich history and modern energy intertwine at every turn. Yes, the famous hills are challenging — my legs certainly felt it! — but every climb rewards you with breathtaking, panoramic views that make it all worthwhile.
->
-> No trip would be complete without riding the iconic Tram 28, winding through the city's most historic neighborhoods. And the food? Simply divine. The original pastéis de nata at Pastéis de Belém are a beloved national treasure, and savoring one still warm was a moment I will never forget.
->
-> But what truly makes Lisbon special isn't just the sights — it's the feeling. Wander a few steps off the main squares and you'll discover a quieter, more authentic side: sun-drenched alleys, charming tiled facades, and friendly locals going about their daily lives, inviting you to slow down and savor every moment.
->
-> Of course, the must-see São Jorge Castle offers stunning views over the rooftops below. The queues can be long, but the experience is absolutely worth it for any history buff or curious traveler.
->
-> Would I go back? Absolutely. Lisbon isn't just a place to visit — it's a place to fall in love with, again and again. If you're dreaming of your next getaway, this is one destination that promises memories to last a lifetime. ✨
-
-**After (Humanized):**
-> I spent five days in Lisbon last October and still have mixed feelings about it. Beautiful, yes. Also harder on the knees than anyone warned me.
->
-> The hills are the whole story and somehow never make the brochures. My hotel was up in Alfama, which photographs beautifully and translates, in practice, to climbing what felt like a six-story staircase every time I wanted coffee. By the second day my calves had opinions. I started planning each walk around which way was downhill, which is a strange way to see a city but probably an honest one.
->
-> Everyone says to ride Tram 28, so I did, wedged against a stranger's backpack for forty minutes while three tour groups filmed the same corner. I would walk the route next time, or go before breakfast. The custard tarts, though, earn the fuss. I had one at a plain little place in Graça, still warm, and for about thirty seconds I understood why people build trips around pastry.
->
-> What I did not expect was how quiet the city gets away from the main squares. Two blocks uphill from any plaza it turns into laundry lines, chipped tile, open windows, and old men watching football with the sound turned up. That is the Lisbon I keep thinking about, not the castle.
->
-> The castle is fine. The view is great, the queue is long, and I spent more time shuffling toward the entrance than looking at anything once I got inside. If I had only two days, I would trade it for an afternoon of getting lost.
->
-> I would go back, but in spring and with better shoes. Lisbon does not bend over backward to make things easy for you. I think I liked that, even when my legs disagreed.
+See [EVALS.md](EVALS.md) for regression fixtures and a repeatable human-review protocol. The cases are not a claim of measured model performance. Use naturalness, factual fidelity, voice preservation, and appropriate edit size rather than detector scores.
 
 ## References
 
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) - Primary source
-- [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) - Maintaining organization
+- [Upstream Humanizer](https://github.com/blader/humanizer) (baseline: [`a32f24407364`](https://github.com/blader/humanizer/commit/a32f24407364c74c812b43c15926d638bee1e072))
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+- [A Systematic Analysis of Linguistic Features in AI-Generated English Text Detection Across Domains and Models (2026)](https://arxiv.org/abs/2606.04177), cited by upstream
 
 ## Version History
+
+- **4.1.0 (2026-12-03)** - Incorporates upstream 4.0.0 including November 19 informal-text guidance; prioritizes structure, context and naturalness; retains fork-specific coding-agent vocabulary, synonym cycling, false ranges and filler; makes dash rules conditional; strengthens factual fidelity and adds regression fixtures. 29 patterns. Version numbers are local to this fork.
 
 - **2.9.1** - Tightened pattern #7: construction metaphors (load-bearing, scaffolding, hinge, etc.) are cut, not treated as acceptable sparse technical diction. Still 33 patterns.
 - **2.9.0** - Extended pattern #7 with coding-agent vocabulary (Claude construction metaphors and shared Claude/Codex dialect). Shortened the skill frontmatter description to routing-only WHAT/WHEN triggers. Still 33 patterns.
@@ -212,4 +169,4 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 
 ## License
 
-MIT
+MIT. Upstream attribution retained.

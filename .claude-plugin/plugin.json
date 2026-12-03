@@ -1,14 +1,21 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "humanizer",
-  "description": "Remove signs of AI-generated writing from text so it sounds natural and human-written.",
-  "version": "2.9.1",
+  "description": "Edit and draft natural prose in the author's voice while preserving facts and context.",
+  "version": "4.1.0",
   "author": {
     "name": "blader",
     "url": "https://github.com/blader"
   },
-  "homepage": "https://github.com/blader/humanizer",
-  "repository": "https://github.com/blader/humanizer",
+  "homepage": "https://github.com/adamontherun/humanizer",
+  "repository": "https://github.com/adamontherun/humanizer",
   "license": "MIT",
-  "keywords": ["writing", "editing", "ai-detection", "humanize", "prose", "style"]
+  "keywords": [
+    "writing",
+    "editing",
+    "ai-detection",
+    "humanize",
+    "prose",
+    "style"
+  ]
 }
