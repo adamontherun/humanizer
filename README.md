@@ -148,6 +148,8 @@ See [EVALS.md](EVALS.md) for regression fixtures and a repeatable human-review p
 
 ## Version History
 
+- **4.2.0 (2026-12-08)** - Adds reply drafting to the comments profile: start from one concrete detail, say when there is nothing worth adding, match the thread's register, and explain what your own product does before disclosing it. Adds draft checks for paste-anywhere replies, repetition across a batch, and over-cutting, plus an opt-in strict mode that turns the dash, quote, vocabulary, and sales-word lists into hard bans with their known false positives. §16 gains seamless, streamline, supercharge, elevate, unlock, leverage, and game changer. These come from a blind evaluation of AI-written Reddit comments, where borrowing style from popular comments on other posts lost to matching the thread being answered, and a disclosure attached to an "If you want X" clause was the most disliked pattern. 29 patterns.
+
 - **4.1.0 (2026-12-03)** - Incorporates upstream 4.0.0 including November 19 informal-text guidance; prioritizes structure, context and naturalness; retains fork-specific coding-agent vocabulary, synonym cycling, false ranges and filler; makes dash rules conditional; strengthens factual fidelity and adds regression fixtures. 29 patterns. Version numbers are local to this fork.
 
 - **2.9.1** - Tightened pattern #7: construction metaphors (load-bearing, scaffolding, hinge, etc.) are cut, not treated as acceptable sparse technical diction. Still 33 patterns.

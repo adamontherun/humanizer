@@ -8,6 +8,7 @@ These fixtures are synthetic and intended for repeatable model evaluation. They 
 2. Check hard invariants before stylistic review: no invented or dropped claims; keep numbers, negation, scope, uncertainty, attribution, and protected content.
 3. Randomize output labels and ask at least two independent reviewers to compare naturalness, voice, context fit, and unnecessary edits on a 1–5 scale. Include an unchanged control. Resolve factual disagreements against the input, not perceived fluency.
 4. Report hard-failure counts by model and case, unchanged-control edit rate, median reviewer scores and paired preferences. Do not declare a regression fixed from one successful run.
+5. When comparing prompt variants, a blind pick of one output out of several, with a short reason for each pick, works well. Use the reasons to guide edits to the skill instead of turning each one into a rule.
 
 ## Cases
 
